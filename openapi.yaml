@@ -1,0 +1,55 @@
+openapi: 3.1.0
+info:
+  title: NASA OSDR Biological Data API (Demo)
+  version: "0.1"
+  description: >
+    Machine-interpretable interface for querying biological metadata
+    from the NASA Open Science Data Repository (OSDR).
+
+servers:
+  - url: https://visualization.osdr.nasa.gov/biodata/api
+
+paths:
+  /v2/query/metadata/:
+    get:
+      summary: Query sample-level biological metadata
+      description: >
+        Retrieve and filter sample-level metadata using flattened ISA fields.
+        Designed for programmatic and agent-based access.
+      parameters:
+        - name: study.characteristics.organism
+          in: query
+          description: Regex or literal organism filter
+          schema:
+            type: string
+          example: /Saccharomyces/
+
+        - name: study.characteristics.strain!
+          in: query
+          description: Exclude samples with this strain
+          schema:
+            type: string
+          example: S288C
+
+        - name: study.factor value.spaceflight
+          in: query
+          description: Include spaceflight factor if present
+          schema:
+            type: string
+          example: ""
+
+        - name: format
+          in: query
+          description: Output format
+          schema:
+            type: string
+            enum: [csv, tsv, json.records, json.table, browser]
+          example: csv
+
+      responses:
+        "200":
+          description: Metadata query results
+          content:
+            text/csv:
+              schema:
+                type: string
